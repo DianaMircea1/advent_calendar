@@ -1,10 +1,22 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import { theme } from "./styles/theme";
 
-createRoot(document.getElementById('root')!).render(
+Object.assign(document.documentElement.style, {
+  background: theme.bg,
+  colorScheme: "light",
+});
+
+Object.assign(document.body.style, {
+  margin: "0",
+  background: theme.bg,
+  color: theme.text,
+  fontFamily: theme.font,
+});
+
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
-  </StrictMode>,
-)
+  </StrictMode>
+);
